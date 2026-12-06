@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#065f62">
+  <meta name="description" content="株式会社エンポリオは、東京都江東区有明で広告・宣伝に関する事業を行っています。SNSの運用やショート動画の制作に取り組んでいます。">
+  <title>株式会社エンポリオ</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;600;700&amp;display=swap">
+  <style>
+    :root {
+      --ink: #103b42;
+      --muted: #426268;
+      --teal: #0e8c8c;
+      --deep: #065f62;
+      --sky: #7fd3f2;
+      --aqua-pale: #e8f7f8;
+      --aqua-wave: #b6ece9;
+      --coral: #ff6f61;
+      --paper: #fbfdfc;
+      --line: #cde2df;
+      --teal-text: #0b7c7d;
+      --gutter: clamp(20px, 5vw, 80px);
+      --space: clamp(68px, 8vw, 124px);
+      --sans: "Noto Sans JP", sans-serif;
+      --serif: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--muted);
+      font: 400 16px/1.9 var(--sans);
+      word-break: auto-phrase;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
+    img { display: block; width: 100%; height: auto; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    svg { display: block; }
+    :focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+    ::selection { color: var(--ink); background: #b6ece9; }
+    .nw { white-space: nowrap; }
+    .wrap {
+      width: min(1160px, calc(100% - var(--gutter) * 2));
+      margin-inline: auto;
+    }
+    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .skip {
+      position: fixed;
+      top: 8px;
+      left: 12px;
+      z-index: 50;
+      padding: 8px 16px;
+      background: white;
+      color: var(--deep);
+      transform: translateY(-160%);
+    }
+    .skip:focus { transform: none; }
+    .section-title {
+      color: var(--ink);
+      font-size: clamp(28px, 3.4vw, 40px);
+      line-height: 1.5;
+      letter-spacing: .055em;
+    }
+    .section-title::before {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 2px;
+      margin-bottom: 13px;
+      background: var(--coral);
+    }
+
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251,253,252,.96);
+      border-bottom: 1px solid transparent;
+    }
+    .site-head.scrolled { border-color: var(--line); }
+    .head-inner {
+      min-height: 71px;
+      padding-inline: var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      color: var(--ink);
+      font: 600 18px/1.5 var(--serif);
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    .main-nav { display: flex; align-items: center; gap: clamp(22px, 2.8vw, 42px); }
+    .main-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .main-nav .nav-recruit {
+      gap: 12px;
+      padding: 8px 20px;
+      border: 1px solid var(--aqua-wave);
+      border-radius: 999px;
+      background: var(--aqua-pale);
+      color: var(--deep);
+    }
+    .nav-recruit .icon { width: 15px; height: 15px; }
+    .main-nav a:hover, .foot-nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: .35em;
+    }
+    .menu-button { display: none; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: linear-gradient(110deg,#124953,#65b8bf);
+      color: white;
+    }
+    .hero-photo, .hero-wash { position: absolute; inset: 0; pointer-events: none; }
+    .hero-photo { z-index: -2; height: 100%; object-position: center 54%; }
+    .hero-wash {
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(3,39,47,.88) 0%, rgba(4,52,60,.80) 40%, rgba(4,52,60,.80) 43%, rgba(1,58,68,.50) 58%, rgba(2,59,69,.07) 82%),
+        linear-gradient(0deg, rgba(0,63,67,.45), transparent 45%),
+        linear-gradient(145deg, transparent 55%, rgba(181,243,239,.32));
+    }
+    .hero-inner {
+      min-height: clamp(515px, 43vw, 690px);
+      display: grid;
+      align-items: center;
+      padding: 58px var(--gutter) 98px;
+    }
+    .hero-copy { width: min(30em, 37vw); }
+    .hero-name {
+      margin-bottom: 12px;
+      color: #ecffff;
+      font: 500 clamp(16px, 1.4vw, 18px)/1.6 var(--serif);
+      letter-spacing: .13em;
+    }
+    .hero h1 {
+      color: #fff;
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: 1.35;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    .hero-sub {
+      margin-top: 21px;
+      color: rgba(255,255,255,.92);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.9;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 27px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      min-height: 54px;
+      padding: 10px 11px 10px 23px;
+      border-radius: 999px;
+      font-size: 15px;
+      line-height: 1.5;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .primary { background: white; color: var(--ink); box-shadow: 0 9px 32px #022f3533; }
+    .arrow-dot {
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      width: 33px;
+      height: 33px;
+      border-radius: 50%;
+      background: var(--coral);
+      color: var(--ink);
+    }
+    .arrow-dot .icon { width: 17px; height: 17px; stroke-width: 1.9; }
+    .secondary {
+      padding-inline: 25px;
+      border: 1px solid rgba(255,255,255,.75);
+      color: white;
+      background: transparent;
+    }
+    .primary:hover, .recruit-button:hover { text-decoration: underline; text-underline-offset: .25em; }
+    .secondary:hover { background: rgba(3,39,47,.45); }
+    .hero :focus-visible, .site-foot :focus-visible { outline: 2px solid white; outline-offset: 2px; }
+    .hero-waves {
+      position: absolute;
+      inset: auto 0 -1px;
+      height: clamp(45px, 6vw, 100px);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-waves svg { position: absolute; inset: 0 auto 0 0; height: 100%; width: 100%; }
+    .hero-waves .back-wave { width: 200%; }
+
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+      margin-bottom: var(--space);
+    }
+    .shortcut {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 72px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: .025em;
+    }
+    .shortcut > .icon { color: var(--teal); }
+    .shortcut .down { width: 17px; height: 17px; margin-left: auto; }
+    .shortcut:hover { border-color: var(--teal); background: var(--aqua-pale); }
+
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+      gap: clamp(32px, 5vw, 74px);
+      padding-bottom: var(--space);
+    }
+    .about-message {
+      margin: 25px 0 15px;
+      color: var(--ink);
+      font: 600 clamp(22px, 1.8vw, 26px)/1.7 var(--serif);
+      text-wrap: balance;
+    }
+    .about-visual { position: relative; isolation: isolate; margin: 0 14px 14px 0; }
+    .about-visual::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 14px -14px -14px 14px;
+      border-radius: 20px;
+      background: #cfeff0;
+    }
+    .about-visual img { aspect-ratio: 1.72; border-radius: 20px; }
+
+    .business {
+      position: relative;
+      padding-block: calc(var(--space) + 12px) var(--space);
+      background: linear-gradient(#f1fafb, #e3f5f7);
+    }
+    .edge {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: clamp(22px, 3.6vw, 58px);
+      pointer-events: none;
+    }
+    .edge-top { top: -1px; transform: scaleY(-1); }
+    .edge-bottom { bottom: -1px; }
+    .business-heading { margin-bottom: clamp(30px, 3.5vw, 50px); text-align: center; }
+    .business-heading .section-title::before { margin-inline: auto; }
+    .business-heading p { margin-top: 15px; }
+    .business-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .domain {
+      min-width: 0;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(16,59,66,.06);
+      overflow: hidden;
+    }
+    .domain-photo { overflow: hidden; background: var(--aqua-pale); }
+    .domain-photo img { aspect-ratio: 16/10; }
+    #sns .domain-photo img { object-position: 40% 50%; }
+    #movie .domain-photo img { object-position: 30% 40%; }
+    .domain-body { position: relative; padding: 40px 28px 30px; }
+    .badge {
+      position: absolute;
+      top: -28px;
+      left: 27px;
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--aqua-wave);
+      border-radius: 50%;
+      color: var(--teal);
+      background: white;
+    }
+    .badge .icon { width: 26px; height: 26px; }
+    .number {
+      display: block;
+      color: var(--teal-text);
+      font: 500 15px/1.5 var(--serif);
+      letter-spacing: .12em;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .domain h3 {
+      margin: 4px 0 12px;
+      color: var(--ink);
+      font-size: clamp(20px, 1.8vw, 22px);
+      letter-spacing: .035em;
+      line-height: 1.6;
+    }
+    .domain p { font-size: 15px; }
+    .photo-band { position: relative; overflow: hidden; }
+    .photo-band img { height: clamp(220px, 32vw, 420px); object-position: 50% 60%; }
+
+    .profile { padding-block: var(--space); }
+    .profile-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+      gap: clamp(32px, 5vw, 80px);
+    }
+    .profile table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border-top: 2px solid var(--teal);
+      color: var(--ink);
+      text-align: left;
+      font-size: 15px;
+    }
+    .profile th, .profile td { padding: 18px 22px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .profile th { width: 30%; background: var(--aqua-pale); font-size: 13px; font-weight: 700; line-height: 2.2; }
+    .profile td { overflow-wrap: anywhere; }
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      color: var(--teal-text);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .map-link .icon { width: 14px; height: 14px; }
+
+    .recruit {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      background: var(--aqua-pale);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: var(--space);
+    }
+    .recruit-photo { height: 100%; min-height: 260px; object-position: 60% 8%; }
+    .recruit-body { align-self: center; padding: clamp(28px, 4vw, 48px); }
+    .recruit-body > p { margin-top: 12px; }
+    .recruit-button { margin-top: 19px; background: var(--deep); color: white; }
+    .recruit-note {
+      margin-top: 20px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+    }
+    .indeed-link {
+      display: inline-block;
+      color: var(--deep);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .site-foot {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding-top: clamp(62px, 7vw, 100px);
+      color: white;
+      background: var(--deep);
+    }
+    .site-foot::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -340px;
+      right: -250px;
+      width: 740px;
+      height: 560px;
+      border: 1px solid rgba(127,211,242,.18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 23px var(--deep), 0 0 0 24px rgba(127,211,242,.18);
+      transform: rotate(-20deg);
+      pointer-events: none;
+    }
+    .foot-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; padding-bottom: 36px; }
+    .foot-name { font: 600 20px/1.6 var(--serif); letter-spacing: .065em; }
+    .foot-address { margin-top: 14px; font-size: 14px; font-style: normal; color: rgba(255,255,255,.85); }
+    .foot-nav { display: grid; grid-template-columns: auto auto; gap: 4px clamp(24px, 4vw, 64px); font-size: 14px; }
+    .foot-nav a { padding-block: 3px; }
+    .copyright { padding: 19px 0 22px; border-top: 1px solid rgba(255,255,255,.2); text-align: center; font-size: 12px; }
+
+    @media (max-width: 959px) {
+      .business-grid { grid-template-columns: minmax(0, 560px); justify-content: center; gap: 24px; }
+      .about { gap: 30px; }
+      .profile th, .profile td { padding-inline: 16px; }
+    }
+    @media (max-width: 800px) {
+      html { scroll-padding-top: 80px; }
+      .head-inner { min-height: 59px; flex-wrap: wrap; gap: 8px; padding-block: 8px; }
+      .main-nav { width: 100%; flex-wrap: wrap; gap: 4px 16px; }
+      .menu-ready .menu-button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--paper);
+        color: var(--deep);
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .menu-button .icon { width: 17px; height: 17px; }
+      .menu-ready .main-nav { display: none; }
+      .menu-ready .main-nav.open {
+        position: absolute;
+        inset: 100% 0 auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 6px var(--gutter) 18px;
+        border-block: 1px solid var(--line);
+        background: var(--paper);
+        box-shadow: 0 10px 20px rgba(16,59,66,.06);
+        max-height: calc(100dvh - 60px);
+        overflow-y: auto;
+      }
+      .main-nav.open a:not(.nav-recruit) { min-height: 47px; border-bottom: 1px solid var(--line); }
+      .main-nav.open .nav-recruit { justify-self: start; margin-top: 12px; }
+    }
+    @media (max-width: 719px) {
+      :root { --gutter: 20px; }
+      .hero-inner { min-height: clamp(560px, 145vw, 620px); padding-block: 58px 84px; }
+      .hero-copy { width: min(100%, 30em); }
+      .hero-photo { object-position: 62% center; }
+      .hero-wash {
+        background:
+          linear-gradient(90deg, rgba(2,44,52,.86), rgba(5,52,59,.74) 72%, rgba(9,66,74,.55)),
+          linear-gradient(0deg, rgba(2,50,58,.62), transparent 70%),
+          linear-gradient(90deg, transparent 58%, rgba(2,44,52,.36));
+      }
+      .hero-name { margin-bottom: 16px; }
+      .hero h1 { font-size: clamp(40px, 12vw, 70px); }
+      .hero-actions { gap: 10px; }
+      .hero-actions .primary { padding-left: 16px; padding-right: 9px; gap: 10px; }
+      .hero-actions .secondary { padding-inline: 15px; }
+      .shortcuts { grid-template-columns: 1fr; gap: 10px; }
+      .shortcut { min-height: 56px; padding: 13px 18px; }
+      .about, .profile-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .about-visual { grid-row: 1; }
+      .about-message { margin: 19px 0 12px; }
+      .business { padding-top: 80px; }
+      .domain-body { padding-inline: 23px; }
+      .badge { left: 22px; }
+      .profile th { width: 34%; }
+      .profile th, .profile td { padding: 15px 12px; }
+      .recruit { grid-template-columns: minmax(0, 1fr); }
+      .recruit-photo { height: auto; min-height: 0; aspect-ratio: 16/9; }
+      .recruit-body { padding: 25px 22px 29px; }
+      .recruit-button { width: 100%; justify-content: space-between; }
+      .foot-main { flex-direction: column; gap: 24px; }
+      .foot-address, .foot-nav { font-size: 15px; }
+      .foot-nav { gap: 3px 32px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .back-wave { animation: drift 18s ease-in-out infinite alternate; }
+      .hero-copy { animation: arrive 600ms ease-out; }
+      .domain-photo img { transition: transform 400ms ease; }
+      @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .domain:hover .domain-photo img { transform: scale(1.03); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    /* 12-06 点検: スマホで海が見えず暗い → 上 4 割は写真を見せ、字は下の濃い所に置く */
+    @media (max-width: 719px) {
+      .hero-inner { min-height: 720px; padding-block: 300px 84px; }
+      .hero-photo { object-position: 58% 20%; }
+      .hero-wash {
+        background: linear-gradient(180deg, rgba(6,74,84,.12) 0%, rgba(6,74,84,.22) 28%, rgba(4,58,67,.86) 44%, rgba(3,46,54,.94) 100%);
+      }
+    }
+      /* 12-06 点検: 最後の行に短い字だけ残る折れを減らす */
+    h1, h2, h3, p, li, td, dd { text-wrap: pretty; }
+</style>
+</head>
+<body id="top"><div style="background:#26282b;color:#fff;font:13px/1.6 system-ui,-apple-system,sans-serif;text-align:center;padding:6px 16px">確認用の下書きです（まだ公開していません）</div>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+      <symbol id="i-ad" viewBox="0 0 24 24"><path d="M4 8.5h5.5L19 4v15l-9.5-4.5H4a1.5 1.5 0 0 1-1.5-1.5v-3A1.5 1.5 0 0 1 4 8.5ZM9.5 8.5v6M5 14.5l1.7 6h3l-1.7-6M21.5 10v3"/></symbol>
+      <symbol id="i-sns" viewBox="0 0 24 24"><path d="M20.5 11a8 8 0 0 1-8 8H10l-5.5 2 .9-4.9A8.5 8.5 0 1 1 20.5 11Z"/><path d="M8 9h8m-8 4h5"/></symbol>
+      <symbol id="i-movie" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 4v16m12-16v16M2 9h4m-4 6h4m12-6h4m-4 6h4M10 9l5 3-5 3Z"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L10 14M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <path id="shore" d="M0 40C395-12 789 99 1440 19v51H0Z"/>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">本文へ移動</a>
+
+  <header class="site-head" id="header">
+    <div class="head-inner">
+      <a class="brand" href="#top">株式会社エンポリオ</a>
+      <button type="button" class="menu-button" aria-controls="main-nav" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        <span>メニュー</span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="メインメニュー">
+        <a href="#about">会社について</a>
+        <a href="#business">事業内容</a>
+        <a href="#profile">会社概要</a>
+        <a class="nav-recruit" href="recruit.html">採用情報<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <img class="hero-photo" src="img/photo1.jpg" width="1600" height="900" alt="海の見える明るいオフィス" fetchpriority="high">
+      <div class="hero-wash" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-name">株式会社エンポリオ</p>
+          <h1 id="hero-title">伝えること。<br>広めること。</h1>
+          <p class="hero-sub">株式会社エンポリオは、東京・有明で<span style="white-space:nowrap">広告・宣伝</span>に関する事業を行っています。SNSの運用やショート動画の制作に<span style="white-space:nowrap">取り組んでいます</span>。</p>
+          <div class="hero-actions">
+            <a class="pill primary" href="#business">事業内容を見る<span class="arrow-dot" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+            <a class="pill secondary" href="#profile">会社概要</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-waves" aria-hidden="true">
+        <svg class="back-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#b6ece9" opacity=".5" d="M0 53C380 157 815-2 1098 24c147 14 225 25 342 6v70H0Z"/></svg>
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#fbfdfc" d="M0 61c351 83 685-11 979-18 198-5 332 31 461 6v51H0Z"/></svg>
+      </div>
+    </section>
+
+    <nav class="wrap shortcuts" id="service-shortcuts" aria-label="事業への近道">
+      <a class="shortcut" href="#ad"><svg class="icon" aria-hidden="true"><use href="#i-ad"/></svg><span style="white-space:nowrap">広告・宣伝</span><svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></a>
+      <a class="shortcut" href="#sns"><svg class="icon" aria-hidden="true"><use href="#i-sns"/></svg>SNSの運用<svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></a>
+      <a class="shortcut" href="#movie"><svg class="icon" aria-hidden="true"><use href="#i-movie"/></svg>ショート動画の制作<svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </nav>
+
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <div>
+        <h2 class="section-title" id="about-title">会社について</h2>
+        <p class="about-message"><span style="white-space:nowrap">広告・宣伝</span>に関する事業を行う会社です。</p>
+        <p>株式会社エンポリオは、東京都江東区有明に拠点を置き、<span style="white-space:nowrap">広告・宣伝</span>に関する事業を行っています。SNSへの投稿やショート動画の制作など、伝えること、広めることに関わる仕事に<span style="white-space:nowrap">取り組んでいます</span>。</p>
+      </div>
+      <figure class="about-visual">
+        <img src="img/photo2.jpg" width="960" height="558" alt="海を眺めながら話す4人">
+      </figure>
+    </section>
+
+    <section class="business" id="business" aria-labelledby="business-title">
+      <svg class="edge edge-top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><use href="#shore" fill="#fbfdfc"/></svg>
+      <div class="wrap">
+        <div class="business-heading">
+          <h2 class="section-title" id="business-title">事業内容</h2>
+          <p><span style="white-space:nowrap">広告・宣伝</span>に関する事業として、次の3つの領域に<span style="white-space:nowrap">取り組んでいます</span>。</p>
+        </div>
+        <div class="business-grid">
+          <article class="domain" id="ad" aria-labelledby="ad-title">
+            <div class="domain-photo"><img src="img/photo5.jpg" width="1536" height="1024" alt="広告のビジュアルが並ぶ明るい机"></div>
+            <div class="domain-body">
+              <span class="badge" aria-hidden="true"><svg class="icon"><use href="#i-ad"/></svg></span>
+              <span class="number">01</span>
+              <h3 id="ad-title"><span style="white-space:nowrap">広告・宣伝</span></h3>
+              <p>SNSや動画を使って、商品やサービスを広く知ってもらうための<span style="white-space:nowrap">広告・宣伝</span>に<span style="white-space:nowrap">取り組んでいます</span>。</p>
+            </div>
+          </article>
+          <article class="domain" id="sns" aria-labelledby="sns-title">
+            <div class="domain-photo"><img src="img/stock-4.jpg" width="800" height="500" alt="スマートフォンで料理を撮影する様子"></div>
+            <div class="domain-body">
+              <span class="badge" aria-hidden="true"><svg class="icon"><use href="#i-sns"/></svg></span>
+              <span class="number">02</span>
+              <h3 id="sns-title">SNSの運用</h3>
+              <p>SNSの投稿をつくり、予約して発信しています。コメントやメッセージの確認と対応、いいねや閲覧数の集計もしています。</p>
+            </div>
+          </article>
+          <article class="domain" id="movie" aria-labelledby="movie-title">
+            <div class="domain-photo"><img src="img/photo4.jpg" width="1536" height="1024" alt="ショート動画を編集しているノートパソコン"></div>
+            <div class="domain-body">
+              <span class="badge" aria-hidden="true"><svg class="icon"><use href="#i-movie"/></svg></span>
+              <span class="number">03</span>
+              <h3 id="movie-title">ショート動画の制作</h3>
+              <p>SNSや広告で使うショート動画の編集をしています。撮影素材の仕分けから、カット、テロップ、BGM入れ、投稿用のサムネイル画像の作成までを担当しています。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <figure class="photo-band" id="photo-band">
+      <img src="img/photo3.jpg" width="1600" height="640" alt="海の見える窓辺のノートパソコンとカメラ">
+      <svg class="edge edge-top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><use href="#shore" fill="#e3f5f7"/></svg>
+      <svg class="edge edge-bottom" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><use href="#shore" fill="#fbfdfc"/></svg>
+    </figure>
+
+    <section class="profile" id="profile" aria-labelledby="profile-title">
+      <div class="wrap profile-layout" id="company">
+        <h2 class="section-title" id="profile-title">会社概要</h2>
+        <table aria-labelledby="profile-title">
+          <tbody>
+            <tr><th scope="row">会社名</th><td>株式会社エンポリオ</td></tr>
+            <tr>
+              <th scope="row">所在地</th>
+              <td>〒135-0063 東京都江東区有明2-1-3-2801<br>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B1%9F%E6%9D%B1%E5%8C%BA%E6%9C%89%E6%98%8E2-1-3" target="_blank" rel="noopener" aria-label="地図を見る（Google マップを新しいタブで開きます）">地図を見る<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </td>
+            </tr>
+            <tr><th scope="row">アクセス</th><td>ゆりかもめ<span class="nw">「有明駅」</span>から<span class="nw">徒歩4分</span></td></tr>
+            <tr><th scope="row">法人番号</th><td>7011001100112</td></tr>
+            <tr><th scope="row">事業内容</th><td><span style="white-space:nowrap">広告・宣伝</span>に<span style="white-space:nowrap">関する事業</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap recruit" id="recruit" aria-labelledby="recruit-title">
+      <img class="recruit-photo" src="img/stock-2.jpg" width="800" height="600" alt="ヘッドホンをつけてパソコンで作業する女性">
+      <div class="recruit-body">
+        <h2 class="section-title" id="recruit-title">採用情報</h2>
+        <p><span class="nw">受付・事務</span>、<span class="nw">動画編集</span>、<span class="nw">SNS運用</span>、<span class="nw">接客販売</span>のスタッフを募集しています。</p>
+        <a class="pill recruit-button" href="recruit.html">採用ページを見る<span class="arrow-dot" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+        <div class="recruit-note" id="contact">
+          <p>採用に関する<span style="white-space:nowrap">お問い合わせ</span>・ご応募はIndeedからお願いします。</p>
+          <a class="indeed-link" href="#" data-indeed="company">Indeedで求人を見る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot" id="footer">
+    <svg class="edge edge-top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><use href="#shore" fill="#fbfdfc"/></svg>
+    <div class="wrap">
+      <div class="foot-main">
+        <div>
+          <a class="foot-name" href="#top">株式会社エンポリオ</a>
+          <address class="foot-address">〒135-0063 東京都江東区有明2-1-3-2801<br>ゆりかもめ<span class="nw">「有明駅」</span>から<span class="nw">徒歩4分</span></address>
+        </div>
+        <nav class="foot-nav" aria-label="フッターメニュー">
+          <a href="#top">トップ</a>
+          <a href="#about">会社について</a>
+          <a href="#business">事業内容</a>
+          <a href="#profile">会社概要</a>
+          <a href="recruit.html">採用情報</a>
+        </nav>
+      </div>
+      <p class="copyright">© 2026 株式会社エンポリオ</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const header = document.querySelector('.site-head');
+      const nav = document.getElementById('main-nav');
+      const toggle = header.querySelector('.menu-button');
+      const label = toggle.querySelector('span');
+      const icon = toggle.querySelector('use');
+
+      function setMenu(open) {
+        nav.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        label.textContent = open ? '閉じる' : 'メニュー';
+        icon.setAttribute('href', open ? '#i-close' : '#i-menu');
+      }
+
+      toggle.addEventListener('click', () => {
+        setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      document.addEventListener('click', event => {
+        if (!header.contains(event.target) || event.target.closest('.site-head a')) setMenu(false);
+      });
+      document.addEventListener('focusin', event => {
+        if (!header.contains(event.target)) setMenu(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && nav.classList.contains('open')) {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+      window.matchMedia('(max-width: 800px)').addEventListener('change', () => setMenu(false));
+      header.classList.add('menu-ready');
+
+      const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 0);
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
+
+      function preventPlaceholder(event) {
+        if (event.target.closest('a.indeed-link[href="#"], a.job-link[href="#"]')) {
+          event.preventDefault();
+        }
+      }
+      document.addEventListener('click', preventPlaceholder, true);
+      document.addEventListener('auxclick', preventPlaceholder, true);
+    })();
+  </script>
+</body>
+</html>
